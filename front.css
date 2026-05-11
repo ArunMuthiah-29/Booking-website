@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.one {
+    /* font-family: Arial;
+    background: url("./Front\ 1.png") no-repeat center center fixed;
+    background-size: cover; */
+    background:
+        url("./Front 1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    color: white;
+    margin-top: 0px;
+}
+
+/* NAVBAR */
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 40px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+/* LOGO */
+.logo {
+    color: #e53935;
+    font-size: 32px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 21px;
+    transition: 0.3s;
+    font-family: 'Times New Roman', Times, serif;
+}
+.nav-links a:hover {
+    color: #e53935;
+}
+/* LANGUAGE DROPDOWN */
+#langSelect {
+    width: auto;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+/* FIX HERO SPACE (navbar overlap avoid) */
+#welcomeUser{
+    margin-top: 15px;
+    font-size: 40px;
+    color: black;
+    font-weight: 800;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+.hero {
+    margin-top: 150px;
+    padding-left: 80px;
+    color: rgb(18, 18, 18);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* height: 70vh; */
+}
+/* MAIN TITLE */
+.hero h1 {
+    font-size: 80px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* SUB TITLE */
+.hero h3 {
+    font-size: 35px;
+    font-style: italic;
+    font-family: cursive;
+    color: #e53935;
+    margin-left: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlide 1s ease forwards;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeSlide {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* OPTIONAL SMALL TEXT (if needed later) */
+/* .hero p {
+    margin-top: 10px;
+    font-size: 16px;
+    opacity: 0.8;
+} */
+/* SEARCH BOX */
+.search-box {
+    margin-top: 90px;
+    margin-left: 80px;
+    width: 400px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.field {
+    flex: 1;
+    position: relative;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+}
+
+.swap {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.search-btn {
+    width: 100%;
+    padding: 10px;
+    background: #e53935;
+    color: white;
+    border: none;
+}
+
+/* AUTOCOMPLETE */
+.suggestions {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    background: white;
+    color: black;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 5;
+}
+
+.suggestions div {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.suggestions div:hover {
+    background: #e53935;
+    color: white;
+}

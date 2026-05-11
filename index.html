@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mukarun Travels </title>
+    <link rel="stylesheet" href="./index.css">
+
+</head>
+
+<body>
+
+    <div class="logo-box">
+
+
+        <svg width="120" height="120" viewBox="0 0 120 120">
+
+
+            <circle cx="60" cy="60" r="55" fill="#0a3d62" />
+
+
+            <path d="M30 75 L45 45 L60 75 L75 45 L90 75" stroke="#f9ca24" stroke-width="4" fill="none"
+                stroke-linecap="round" />
+
+
+            <rect x="38" y="55" width="44" height="12" rx="3" fill="white" />
+            <circle cx="48" cy="70" r="3" fill="white" />
+            <circle cx="72" cy="70" r="3" fill="white" />
+
+        </svg>
+
+
+        <div class="brand">Mukarun Travels</div>
+        <div class="tagline">Driven by Family, Trusted by Every Journey</div>
+
+    </div>
+
+
+    <div class="container">
+        <h2 id="formTitle">Login</h2>
+
+        <!-- Login -->
+        <div id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Username">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p class="toggle">Don't have an account? <a onclick="showSignup()">Sign up</a></p>
+        </div>
+
+        <!-- Signup -->
+        <div id="signupForm" style="display:none;">
+            <input type="text" id="signupUsername" placeholder="Username">
+            <input type="email" id="signupEmail" placeholder="Email">
+            <input type="password" id="signupPassword" placeholder="Password">
+            <button onclick="signup()">Sign Up</button>
+            <p class="toggle">Already have an account? <a onclick="showLogin()">Login</a></p>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function isValidEmail(b) {
+            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            return pattern.test(b);
+        }
+
+        function showSignup() {
+            loginForm.style.display = "none";
+            signupForm.style.display = "block";
+            formTitle.innerText = "Sign Up";
+
+        }
+
+        function showLogin() {
+            signupForm.style.display = "none";
+            loginForm.style.display = "block";
+            formTitle.innerText = "Login";
+
+        }
+
+        function signup() {
+            const a = document.getElementById("signupUsername").value;
+            const b = document.getElementById("signupEmail").value;
+            const c = document.getElementById("signupPassword").value;
+
+
+            if (!a || !b || !c) {
+                // return showMessage("All fields required");
+                alert("fill");
+            }
+
+            if (a.length < 3)
+                return showMessage("Username must be at least 3 characters", true);
+
+            if (!isValidEmail(b))
+                return showMessage("Invalid email address", true);
+
+            if (c.length < 6)
+                return showMessage("Password must be at least 6 characters", true);
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            if (users.some(u => u.a === a || u.b === b))
+                return showMessage("Username or Email already exists", true);
+
+            users.push({ a, b, c });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            showMessage("Signup successful! Please login.");
+            showLogin();
+        }
+
+        function login() {
+            const x = document.getElementById("loginUsername").value;
+            const y = document.getElementById("loginPassword").value;
+
+
+            if (!x || !y)
+                return showMessage("Enter username & password", true);
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const user = users.find(u => u.a === x && u.c === y);
+
+            if (!user)
+                return showMessage("Invalid credentials", true);
+
+            localStorage.setItem("loggedInUser", JSON.stringify(user));
+            window.location = "front page 1.html";
+        }
+
+        function showMessage(msg, isError = false) {
+            const message = document.getElementById("message");
+            message.innerText = msg;
+            message.className = isError ? "error" : "message";
+        }
+
+        
+
+    </script>
+
+
+</body>
+
+</html>

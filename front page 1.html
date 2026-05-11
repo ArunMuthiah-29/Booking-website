@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukarun Travels</title>
+    <link rel="stylesheet" href="front.css">
+    <link rel="stylesheet" href="./menu.css">
+    <link rel="stylesheet" href="./about.css">
+    <link rel="stylesheet" href="./footer.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="one" style="margin-top: -50px;">
+        <div class="navbar">
+            <h2 class="logo">🚌 Mukarun Travels</h2>
+
+            <div class="nav-links">
+                <a id="home" href="#">Home</a>
+                <a id="about" href="#aboutSection">About</a>
+                <a id="career" href="#careerSection">Careers</a>
+                <a id="faq" href="#faqSection">FAQs</a>
+            </div>
+
+            <select id="langSelect">
+                <option value="en">EN</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <h3 id="welcomeUser"></h3>
+            <h1 id="title1">Travel Smart.</h1>
+            <h3 id="title2">Book Easy &amp; Enjoy it</h3>
+        </div>
+
+        <div class="search-box">
+
+            <div class="row">
+                <div class="field">
+                    <label id="fromLabel">From</label>
+                    <input type="text" id="from" class="city-input" placeholder="Leaving From">
+                </div>
+
+                <div class="swap">⇄</div>
+
+                <div class="field">
+                    <label id="toLabel">To</label>
+                    <input type="text" id="to" class="city-input" placeholder="Going To">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label id="dateLabel">Journey Date</label>
+                    <input type="date">
+                </div>
+
+                <div class="field">
+                    <label id="passLabel">Passengers</label>
+                    <select id="passengers"></select>
+                </div>
+            </div>
+
+            <button id="searchBtn" class="search-btn">Search Buses</button>
+        </div>
+
+
+        <script src="front.js"></script>
+    </div>
+    <div class="food-container">
+
+        <h2>🍽 Food Menu</h2>
+
+        <div class="food-grid">
+
+            <div class="food-card">
+                <img src="./images/veg 1.png" alt="Veg Meal">
+                <h3>Veg Meal</h3>
+                <span>₹120</span>
+                <button onclick="addToCart('Veg Meal',120)">Add</button>
+            </div>
+
+            <div class="food-card">
+                <img src="./images/nonveg.png" alt="Non Veg">
+                <h3>Non-Veg Meal</h3>
+                <span>₹180</span>
+                <button onclick="addToCart('Non-Veg Meal',180)">Add</button>
+            </div>
+
+            <div class="food-card">
+                <img src="./images/snacks 1.png" alt="Snacks">
+                <h3>Snacks</h3>
+                <span>₹80</span>
+                <button onclick="addToCart('Snacks',80)">Add</button>
+            </div>
+
+            <div class="food-card">
+                <img src="./images/tea 1.png" alt="Tea Coffee">
+                <h3>Tea / Coffee</h3>
+                <span>₹40</span>
+                <button onclick="addToCart('Tea/Coffee',40)">Add</button>
+            </div>
+            <div class="food-card">
+                <img src="./images/briyani.png" alt="Chicken Biryani">
+                <h3>Chicken Biryani</h3>
+                <span>₹220</span>
+                <button onclick="addToCart('Chicken Biryani',220)">Add</button>
+            </div>
+
+            <div class="food-card">
+                <img src="./images/burger.png" alt="Burger Combo">
+                <h3>Burger Combo</h3>
+                <span>₹150</span>
+                <button onclick="addToCart('Burger Combo',150)">Add</button>
+            </div>
+
+            <div class="food-card">
+                <img src="./images/juice.png" alt="Fresh Juice">
+                <h3>Fresh Juice</h3>
+                <span>₹90</span>
+                <button onclick="addToCart('Fresh Juice',90)">Add</button>
+            </div>
+
+            <div class="food-card">
+                <img src="./images/ice.png" alt="Ice Cream">
+                <h3>Ice Cream</h3>
+                <span>₹70</span>
+                <button onclick="addToCart('Ice Cream',70)">Add</button>
+            </div>
+
+        </div>
+
+        <!-- CART -->
+        <div class="cart-box">
+            <h3>🛒 Your Cart</h3>
+            <ul id="cartItems"></ul>
+            <h4>Total: ₹<span id="total">0</span></h4>
+
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+
+    </div>
+
+    <script src="./menu.js"></script>
+    <!-- ABOUT SECTION -->
+    <section id="aboutSection" class="section about">
+        <h3>About Us</h3>
+
+        <p>
+            Mukarun Travels is a trusted and growing travel platform dedicated to providing
+            safe, comfortable, and affordable bus journeys across multiple cities.
+            We focus on making travel simple, fast, and accessible for everyone.
+        </p>
+
+        <p>
+            Our platform allows users to search buses, compare prices, select seats,
+            and book tickets easily within seconds. Whether you are traveling for work,
+            family, or vacation, we ensure a smooth and stress-free booking experience.
+        </p>
+
+        <p>
+            At Mukarun Travels, customer satisfaction is our top priority.
+            We partner with reliable bus operators and provide real-time updates,
+            secure booking, and flexible travel options.
+        </p>
+
+        <p>
+            Our goal is to connect cities and people through technology,
+            making travel smarter, faster, and more convenient than ever before.
+        </p>
+        <h3>Our Vision</h3>
+        <p>To become India's most trusted travel platform.</p>
+
+        <h3>Our Mission</h3>
+        <p>To simplify travel booking for everyone.</p>
+
+        <!-- EXTRA FEATURES -->
+        <div class="about-features">
+
+            <div class="feature-box">
+                <h3>🚀 Fast Booking</h3>
+                <p>Book tickets in just a few clicks with our simple interface.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🔒 Secure Payments</h3>
+                <p>Your transactions are protected with safe payment systems.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🚌 Wide Routes</h3>
+                <p>Travel across cities with multiple route options.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>📞 24/7 Support</h3>
+                <p>Our team is always ready to help you anytime.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CAREER SECTION -->
+    <section id="careerSection" class="section career">
+        <h2>Careers</h2>
+        <p>Join our team and grow with Mukarun Travels 🚀</p>
+
+        <div class="jobs">
+            <div class="job-card">
+                <h3>Driver</h3>
+                <p>Experience: 2+ Years</p>
+                <button>Apply</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Customer Support</h3>
+                <p>Freshers can apply</p>
+                <button>Apply</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Software Developer</h3>
+                <p>Skills: HTML, CSS, JS</p>
+                <button>Apply</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faqSection" class="section faq">
+        <h2>FAQs</h2>
+
+        <div class="faq-item">
+            <h4>How to book a ticket?</h4>
+            <p>Enter your route → select bus → choose seats → confirm booking.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Can I cancel ticket?</h4>
+            <p>Yes, cancellation is available before departure.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Payment methods?</h4>
+            <p>UPI, Card, Net Banking supported.</p>
+        </div>
+    </section>
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- COMPANY -->
+            <div class="footer-box">
+                <h3>🚌 Mukarun Travels</h3>
+                <p>
+                    Safe and affordable bus travel across cities.
+                    Book tickets easily and travel comfortably.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#aboutSection">About</a>
+                <a href="#careerSection">Careers</a>
+                <a href="#faqSection">FAQs</a>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-box">
+                <h4>Contact</h4>
+                <p>📍 Madurai, India</p>
+                <p>📞 +91 7397603995</p>
+                <p>✉️ support@mukarun.com</p>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="footer-box">
+                <h4>Follow Us</h4>
+                <div class="social">
+                    <span>🌐</span>
+                    <span>📘</span>
+                    <span>📸</span>
+                    <span>🐦</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2026 Mukarun Travels | All Rights Reserved</p>
+        </div>
+
+    </footer>
+</body>
+
+</html>
